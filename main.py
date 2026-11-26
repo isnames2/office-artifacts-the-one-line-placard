@@ -17,6 +17,8 @@ ENTRY = (
 
 
 def main() -> None:
+    # Competition gate: the placard line must be 1-180 characters.
+    assert 1 <= len(ENTRY) <= 180, f"ENTRY is {len(ENTRY)} chars, outside 1-180 gate"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
